@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Início')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+    <main class="conteudo flex-grow-1 p-4 p-md-5">
+        <h1 class="titulo mb-4">Início</h1>
+        <div class="indicadores mb-4">
+            <div class="indicador">
+                <div class="rotulo">Municípios</div>
+                <div class="valor" th:text="${totalMunicipios}">0</div>
+            </div>
+            <div class="indicador">
+                <div class="rotulo">Contratos ativos</div>
+                <div class="valor" th:text="${contratosAtivos}">0</div>
+            </div>
+            <div class="indicador">
+                <div class="rotulo">Valor mensal (ativos)</div>
+                <div class="valor">R$ <span th:text="${#numbers.formatDecimal(valorMensalAtivos, 1, 'POINT', 2, 'COMMA')}">0,00</span></div>
+            </div>
+        </div>
+        <div class="indicadores">
+            <a class="indicador" th:href="@{/mensalidades(situacao=PAGA)}">
+                <div class="rotulo status status-success">Pagas</div>
+                <div class="valor" th:text="${pagas}">0</div>
+            </a>
+            <a class="indicador" th:href="@{/mensalidades(situacao=PENDENTE)}">
+                <div class="rotulo status status-warning">Pendentes</div>
+                <div class="valor" th:text="${pendentes}">0</div>
+            </a>
+            <a class="indicador" th:href="@{/mensalidades(situacao=VENCIDA)}">
+                <div class="rotulo status status-danger">Vencidas</div>
+                <div class="valor" th:text="${vencidas}">0</div>
+            </a>
+        </div>
+    </main>
+</div>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

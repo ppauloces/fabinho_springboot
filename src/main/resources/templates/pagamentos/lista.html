@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pagamentos')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+    <main class="conteudo flex-grow-1 p-4 p-md-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="titulo m-0">Pagamentos</h1>
+            <a class="btn btn-azul" th:href="@{/pagamentos/novo}">Registrar pagamento</a>
+        </div>
+        <div th:replace="~{fragments/layout :: mensagens}"></div>
+        <div class="card"><div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Município</th><th>Contrato</th><th>Referência</th><th>Data</th><th>Valor pago</th><th>Forma</th><th>Observação</th><th class="text-end">Ações</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${pagamentos}">
+                    <td th:text="${p.mensalidade.contrato.municipio.descricao}"></td>
+                    <td th:text="${p.mensalidade.contrato.numero}"></td>
+                    <td th:text="${p.mensalidade.referencia}"></td>
+                    <td th:text="${#temporals.format(p.dataPagamento, 'dd/MM/yyyy')}"></td>
+                    <td>R$ <span th:text="${#numbers.formatDecimal(p.valorPago, 1, 'POINT', 2, 'COMMA')}"></span></td>
+                    <td th:text="${p.forma.nome}"></td>
+                    <td th:text="${p.observacao}"></td>
+                    <td class="text-end">
+                        <form class="d-inline" method="post" th:action="@{/pagamentos/{id}/cancelar(id=${p.id})}"
+                              data-confirmar="Cancelar este pagamento? A mensalidade voltará a ficar em aberto.">
+                            <button class="btn btn-sm btn-outline-danger">Cancelar pagamento</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${pagamentos.isEmpty()}"><td colspan="8" class="text-center text-muted py-4">Nenhum pagamento registrado.</td></tr>
+                </tbody>
+            </table>
+        </div></div>
+    </main>
+</div>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

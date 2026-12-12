@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Município')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+    <main class="conteudo flex-grow-1 p-4 p-md-5">
+        <h1 class="titulo mb-3" th:text="${municipio.id == null} ? 'Novo município' : 'Editar município'"></h1>
+        <div class="card"><div class="card-body p-4">
+            <form th:action="@{/municipios/salvar}" th:object="${municipio}" method="post" class="row g-3">
+                <input type="hidden" th:field="*{id}">
+                <div class="col-md-8">
+                    <label class="form-label" for="nome">Nome do município</label>
+                    <input class="form-control" id="nome" th:field="*{nome}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{nome}"></div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="uf">Estado (UF)</label>
+                    <input class="form-control" id="uf" maxlength="2" th:field="*{uf}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{uf}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="cnpj">CNPJ</label>
+                    <input class="form-control" id="cnpj" th:field="*{cnpj}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{cnpj}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="responsavel">Nome do responsável</label>
+                    <input class="form-control" id="responsavel" th:field="*{responsavel}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{responsavel}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="telefone">Telefone</label>
+                    <input class="form-control" id="telefone" th:field="*{telefone}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="email">E-mail</label>
+                    <input class="form-control" id="email" th:field="*{email}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{email}"></div>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-azul">Salvar</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/municipios}">Cancelar</a>
+                </div>
+            </form>
+        </div></div>
+    </main>
+</div>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

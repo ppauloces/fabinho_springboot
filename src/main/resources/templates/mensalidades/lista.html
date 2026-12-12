@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mensalidades')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+    <main class="conteudo flex-grow-1 p-4 p-md-5">
+        <h1 class="titulo mb-3">Mensalidades</h1>
+        <div th:replace="~{fragments/layout :: mensagens}"></div>
+        <div class="mb-3">
+            <a class="btn btn-sm" th:classappend="${situacaoFiltro == null} ? 'btn-azul' : 'btn-outline-secondary'" th:href="@{/mensalidades}">Todas</a>
+            <a class="btn btn-sm" th:each="s : ${situacoes}" th:classappend="${situacaoFiltro == s} ? 'btn-azul' : 'btn-outline-secondary'"
+               th:href="@{/mensalidades(situacao=${s})}" th:text="${s.descricao}"></a>
+        </div>
+        <div class="card"><div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Município</th><th>Contrato</th><th>Referência</th><th>Vencimento</th><th>Valor</th><th>Situação</th><th class="text-end">Ações</th></tr></thead>
+                <tbody>
+                <tr th:each="m : ${mensalidades}">
+                    <td th:text="${m.contrato.municipio.descricao}"></td>
+                    <td><a th:href="@{/contratos/{id}(id=${m.contrato.id})}" th:text="${m.contrato.numero}"></a></td>
+                    <td th:text="${m.referencia}"></td>
+                    <td th:text="${#temporals.format(m.dataVencimento, 'dd/MM/yyyy')}"></td>
+                    <td>R$ <span th:text="${#numbers.formatDecimal(m.valor, 1, 'POINT', 2, 'COMMA')}"></span></td>
+                    <td><span class="status" th:classappend="'status-' + ${m.situacao.cor}" th:text="${m.situacao.descricao}"></span></td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-azul" th:if="${m.pagamento == null}" th:href="@{/pagamentos/novo(mensalidadeId=${m.id})}">Registrar pagamento</a>
+                    </td>
+                </tr>
+                <tr th:if="${mensalidades.isEmpty()}"><td colspan="7" class="text-center text-muted py-4">Nenhuma mensalidade encontrada.</td></tr>
+                </tbody>
+            </table>
+        </div></div>
+    </main>
+</div>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

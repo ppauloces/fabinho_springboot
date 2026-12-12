@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contratos')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+    <main class="conteudo flex-grow-1 p-4 p-md-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="titulo m-0">Contratos</h1>
+            <a class="btn btn-azul" th:href="@{/contratos/novo}">Novo contrato</a>
+        </div>
+        <div th:replace="~{fragments/layout :: mensagens}"></div>
+        <div class="card"><div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr>
+                    <th>Número</th><th>Município</th><th>Modalidade</th><th>Vigência</th><th>Valor mensal</th><th>Situação</th><th class="text-end">Ações</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="c : ${contratos}">
+                    <td th:text="${c.numero}"></td>
+                    <td th:text="${c.municipio.descricao}"></td>
+                    <td th:text="${c.modalidade.descricao}"></td>
+                    <td class="text-nowrap" th:text="${#temporals.format(c.dataInicio, 'dd/MM/yyyy')} + ' a ' + ${#temporals.format(c.dataTermino, 'dd/MM/yyyy')}"></td>
+                    <td class="text-nowrap">R$ <span th:text="${#numbers.formatDecimal(c.valorMensal, 1, 'POINT', 2, 'COMMA')}"></span></td>
+                    <td><span class="status" th:classappend="'status-' + ${c.situacao.cor}" th:text="${c.situacao.descricao}"></span></td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/contratos/{id}(id=${c.id})}">Visualizar</a>
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{/contratos/{id}/editar(id=${c.id})}">Editar</a>
+                        <form class="d-inline" method="post" th:action="@{/contratos/{id}/excluir(id=${c.id})}"
+                              data-confirmar="Excluir este contrato e suas mensalidades?">
+                            <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${contratos.isEmpty()}"><td colspan="7" class="text-center text-muted py-4">Nenhum contrato cadastrado.</td></tr>
+                </tbody>
+            </table>
+        </div></div>
+    </main>
+</div>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

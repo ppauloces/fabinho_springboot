@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Municípios')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+    <main class="conteudo flex-grow-1 p-4 p-md-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="titulo m-0">Municípios</h1>
+            <a class="btn btn-azul" th:href="@{/municipios/novo}">Novo município</a>
+        </div>
+        <div th:replace="~{fragments/layout :: mensagens}"></div>
+        <div class="card"><div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr>
+                    <th>Nome</th><th>UF</th><th>CNPJ</th><th>Responsável</th><th>Telefone</th><th>E-mail</th><th class="text-end">Ações</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="m : ${municipios}">
+                    <td th:text="${m.nome}"></td>
+                    <td th:text="${m.uf}"></td>
+                    <td th:text="${m.cnpj}"></td>
+                    <td th:text="${m.responsavel}"></td>
+                    <td th:text="${m.telefone}"></td>
+                    <td th:text="${m.email}"></td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{/municipios/{id}/editar(id=${m.id})}">Editar</a>
+                        <form class="d-inline" method="post" th:action="@{/municipios/{id}/excluir(id=${m.id})}"
+                              data-confirmar="Excluir este município?">
+                            <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${municipios.isEmpty()}"><td colspan="7" class="text-center text-muted py-4">Nenhum município cadastrado.</td></tr>
+                </tbody>
+            </table>
+        </div></div>
+    </main>
+</div>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

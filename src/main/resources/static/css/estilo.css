@@ -1,0 +1,239 @@
+:root {
+    --azul: #1b2b4b;
+    --texto: #1f2937;
+    --suave: #6b7280;
+    --borda: #e5e7eb;
+    --fundo: #fafafa;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-size: .925rem;
+}
+
+a {
+    color: var(--azul);
+}
+
+.menu-lateral {
+    background: var(--azul);
+    min-height: 100vh;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .menu-lateral {
+        width: 210px;
+        flex-shrink: 0;
+    }
+}
+
+.menu-lateral .marca {
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: .02em;
+    padding: .25rem .75rem;
+}
+
+.menu-lateral .marca small {
+    display: none;
+}
+
+.menu-lateral .nav-link {
+    color: #aab4c8;
+    border-radius: 4px;
+    padding: .45rem .75rem;
+}
+
+.menu-lateral .nav-link:hover {
+    color: #fff;
+}
+
+.menu-lateral .nav-link.active {
+    color: #fff;
+    background: rgba(255, 255, 255, .1);
+}
+
+.menu-lateral .usuario {
+    color: #aab4c8;
+    font-size: .8rem;
+    padding: 0 .75rem;
+}
+
+.menu-lateral .usuario button {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin-top: .25rem;
+    color: #fff;
+    text-decoration: underline;
+}
+
+.conteudo {
+    min-width: 0;
+    max-width: 1200px;
+}
+
+h1.titulo {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.card {
+    border: 1px solid var(--borda);
+    border-radius: 4px;
+    background: #fff;
+}
+
+.shadow-sm {
+    box-shadow: none !important;
+}
+
+.btn {
+    border-radius: 4px;
+    font-size: .875rem;
+}
+
+.btn-azul {
+    background: var(--azul);
+    border-color: var(--azul);
+    color: #fff;
+}
+
+.btn-azul:hover {
+    background: #121d35;
+    border-color: #121d35;
+    color: #fff;
+}
+
+.btn-outline-secondary {
+    border-color: var(--borda);
+    color: var(--texto);
+}
+
+.form-control,
+.form-select {
+    border-radius: 4px;
+    border-color: #d1d5db;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--azul);
+    box-shadow: none;
+}
+
+.form-label {
+    font-size: .8rem;
+    color: var(--suave);
+    margin-bottom: .25rem;
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: #f9fafb;
+    margin: 0;
+}
+
+.table thead th {
+    background: transparent;
+    color: var(--suave);
+    font-size: .75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--borda);
+    padding: .75rem;
+}
+
+.table td {
+    padding: .7rem .75rem;
+    border-color: #f0f1f3;
+}
+
+.table .btn {
+    border: 0;
+    background: none;
+    padding: 0 .4rem;
+    color: var(--azul);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.table .btn-outline-danger {
+    color: #b42318;
+}
+
+.status::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    background: var(--suave);
+}
+
+.status-success::before { background: #2e8b57; }
+.status-warning::before { background: #d99a00; }
+.status-danger::before { background: #c0392b; }
+.status-secondary::before { background: #9ca3af; }
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    border: 1px solid var(--borda);
+    border-radius: 4px;
+    background: #fff;
+}
+
+.indicador {
+    padding: 1.25rem;
+    border-right: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+    margin: 0 -1px -1px 0;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.indicador .rotulo {
+    color: var(--suave);
+    font-size: .8rem;
+}
+
+.indicador .valor {
+    font-size: 1.75rem;
+    font-weight: 500;
+}
+
+a.indicador:hover {
+    background: #f9fafb;
+}
+
+.alert {
+    border-radius: 4px;
+    font-size: .875rem;
+}
+
+.pagina-login .card {
+    max-width: 380px;
+}
+
+.btn-outline-primary {
+    border-color: var(--borda);
+    color: var(--azul);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover {
+    background: #f3f4f6;
+    color: var(--azul);
+    border-color: var(--borda);
+}
+
+dt {
+    font-weight: 500;
+    color: var(--suave);
+}

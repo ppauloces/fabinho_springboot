@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contrato')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+    <main class="conteudo flex-grow-1 p-4 p-md-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="titulo m-0" th:text="'Contrato ' + ${contrato.numero}"></h1>
+            <div>
+                <a class="btn btn-outline-primary" th:href="@{/contratos/{id}/editar(id=${contrato.id})}">Editar</a>
+                <a class="btn btn-outline-secondary" th:href="@{/contratos}">Voltar</a>
+            </div>
+        </div>
+        <div th:replace="~{fragments/layout :: mensagens}"></div>
+        <div class="card mb-4"><div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Município</dt><dd class="col-sm-9" th:text="${contrato.municipio.descricao}"></dd>
+                <dt class="col-sm-3">Processo licitatório</dt><dd class="col-sm-9" th:text="${contrato.processoLicitatorio}"></dd>
+                <dt class="col-sm-3">Objeto</dt><dd class="col-sm-9" th:text="${contrato.objeto}"></dd>
+                <dt class="col-sm-3">Modalidade</dt><dd class="col-sm-9" th:text="${contrato.modalidade.descricao}"></dd>
+                <dt class="col-sm-3">Vigência</dt>
+                <dd class="col-sm-9" th:text="${#temporals.format(contrato.dataInicio, 'dd/MM/yyyy')} + ' a ' + ${#temporals.format(contrato.dataTermino, 'dd/MM/yyyy')}"></dd>
+                <dt class="col-sm-3">Valor mensal</dt>
+                <dd class="col-sm-9">R$ <span th:text="${#numbers.formatDecimal(contrato.valorMensal, 1, 'POINT', 2, 'COMMA')}"></span></dd>
+                <dt class="col-sm-3">Valor total</dt>
+                <dd class="col-sm-9">R$ <span th:text="${#numbers.formatDecimal(contrato.valorTotal, 1, 'POINT', 2, 'COMMA')}"></span></dd>
+                <dt class="col-sm-3">Situação</dt>
+                <dd class="col-sm-9"><span class="status" th:classappend="'status-' + ${contrato.situacao.cor}" th:text="${contrato.situacao.descricao}"></span></dd>
+            </dl>
+        </div></div>
+
+        <h2 class="h5 mb-3">Mensalidades do contrato</h2>
+        <div class="card"><div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Referência</th><th>Vencimento</th><th>Valor</th><th>Situação</th><th class="text-end">Ações</th></tr></thead>
+                <tbody>
+                <tr th:each="m : ${contrato.mensalidades}">
+                    <td th:text="${m.referencia}"></td>
+                    <td th:text="${#temporals.format(m.dataVencimento, 'dd/MM/yyyy')}"></td>
+                    <td>R$ <span th:text="${#numbers.formatDecimal(m.valor, 1, 'POINT', 2, 'COMMA')}"></span></td>
+                    <td><span class="status" th:classappend="'status-' + ${m.situacao.cor}" th:text="${m.situacao.descricao}"></span></td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-azul" th:if="${m.pagamento == null}" th:href="@{/pagamentos/novo(mensalidadeId=${m.id})}">Registrar pagamento</a>
+                    </td>
+                </tr>
+                <tr th:if="${contrato.mensalidades.isEmpty()}"><td colspan="5" class="text-center text-muted py-4">Este contrato não possui mensalidades.</td></tr>
+                </tbody>
+            </table>
+        </div></div>
+    </main>
+</div>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Registrar pagamento')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: menu}"></nav>
+    <main class="conteudo flex-grow-1 p-4 p-md-5">
+        <h1 class="titulo mb-3">Registrar pagamento</h1>
+        <div th:replace="~{fragments/layout :: mensagens}"></div>
+        <div class="card"><div class="card-body p-4">
+            <form th:action="@{/pagamentos/salvar}" th:object="${pagamento}" method="post" class="row g-3">
+                <div class="col-12">
+                    <label class="form-label" for="mensalidade">Mensalidade</label>
+                    <select class="form-select" id="mensalidade" th:field="*{mensalidade.id}">
+                        <option value="">Selecione...</option>
+                        <option th:each="m : ${mensalidades}" th:value="${m.id}"
+                                th:text="${m.contrato.municipio.descricao} + ' - Contrato ' + ${m.contrato.numero} + ' - ' + ${m.referencia} + ' - R$ ' + ${#numbers.formatDecimal(m.valor, 1, 'POINT', 2, 'COMMA')} + ' (' + ${m.situacao.descricao} + ')'"></option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="dataPagamento">Data do pagamento</label>
+                    <input type="date" class="form-control" id="dataPagamento" th:field="*{dataPagamento}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{dataPagamento}"></div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="valorPago">Valor pago (R$)</label>
+                    <input type="number" step="0.01" class="form-control" id="valorPago" th:field="*{valorPago}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{valorPago}"></div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="tipo">Forma de pagamento</label>
+                    <select class="form-select" id="tipo" th:field="*{tipo}" th:errorclass="is-invalid">
+                        <option value="">Selecione...</option>
+                        <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.descricao}"></option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{tipo}"></div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="observacao">Observação</label>
+                    <textarea class="form-control" id="observacao" rows="2" th:field="*{observacao}"></textarea>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-azul">Registrar</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/pagamentos}">Cancelar</a>
+                </div>
+            </form>
+        </div></div>
+    </main>
+</div>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>
